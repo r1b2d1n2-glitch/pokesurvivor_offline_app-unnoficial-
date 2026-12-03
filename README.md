@@ -24,3 +24,10 @@ La compilación descarga Electron y las herramientas de empaquetado. Los ejecuta
 ## Licencias y créditos
 
 Consulta la [licencia del juego](game/LICENSE), la [licencia PolyForm Noncommercial](game/LICENSE-NONCOMMERCIAL.md) y los [créditos de los recursos](game/CREDITS.md). Se conservan las licencias y atribuciones del proyecto de origen.
+
+## Mando
+
+Conecta un mando que el sistema reconozca con el mapeo estándar y pulsa un botón
+para activarlo. Usa el stick izquierdo o la cruceta para moverte y navegar.
+A (Xbox) o × (PlayStation) confirma, B o ○ vuelve, LB/RB o L1/R1 cambia de
+ataque durante la partida y Start u Options pausa o reanuda.
