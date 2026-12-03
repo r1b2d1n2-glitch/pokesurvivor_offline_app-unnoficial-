@@ -1,0 +1,33 @@
+name: Compilar versión de escritorio
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx electron-builder --linux AppImage --win portable --x64
+        env:
+          ELECTRON_BUILDER_COMPRESSION_LEVEL: '3'
+      - name: Crear borrador de release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            release/PokeSurvivor-Offline-Linux-x64.AppImage \
+            release/PokeSurvivor-Offline-Windows-x64.exe \
+            --draft --verify-tag --title "PokéSurvivor Offline $GITHUB_REF_NAME"

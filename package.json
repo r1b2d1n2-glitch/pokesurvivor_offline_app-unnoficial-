@@ -1,0 +1,33 @@
+{
+  "name": "pokesurvivor-offline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Edición offline de PokéSurvivor para escritorio",
+  "author": "PokéSurvivor offline",
+  "main": "main.cjs",
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "local.pokesurvivor.offline",
+    "productName": "PokeSurvivor Offline",
+    "directories": {"output": "release"},
+    "files": ["main.cjs", "game/**/*"],
+    "asar": false,
+    "detectUpdateChannel": false,
+    "publish": null,
+    "linux": {
+      "target": "AppImage",
+      "artifactName": "PokeSurvivor-Offline-Linux-x64.AppImage",
+      "category": "Game",
+      "icon": "game/assets/icons/icon-512.png"
+    },
+    "win": {
+      "target": "portable",
+      "artifactName": "PokeSurvivor-Offline-Windows-x64.exe",
+      "signAndEditExecutable": false,
+      "icon": "game/assets/icons/icon-512.png"
+    }
+  }
+}
