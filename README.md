@@ -1,4 +1,4 @@
-# PokéSurvivor Offline
+# [PokéSurvivor Offline](https://r1b2d1n2-glitch.github.io/pokesurvivor_offline_app-unnoficial-/)
 
 Edición de escritorio basada en la copia offline de [botgm/PokeSurvivor](https://github.com/botgm/PokeSurvivor), derivada de PokéSurvivor de JPTER78. El código y los recursos de la edición web están en [game](game).
 
