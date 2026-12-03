@@ -5,6 +5,18 @@
  * la forma habitual entre los jugadores vietnamitas.
  */
 G.I18n.add('vi', {
+  "Monedas y tickets": "Xu và vé",
+  "Añade saldo a tu partida local.": "Thêm xu và vé vào bản lưu trên thiết bị.",
+  "Monedas": "Xu",
+  "Tickets ×1": "Vé ×1",
+  "Tickets ×10": "Vé ×10",
+  "Saldo actual": "Số dư hiện tại",
+  "Añadir saldo": "Thêm vào số dư",
+  "Saldo añadido a tu partida.": "Đã thêm vào bản lưu.",
+  "Introduce al menos una cantidad entera entre 1 y 999999999.": "Nhập ít nhất một số nguyên từ 1 đến 999999999.",
+  "El saldo superaría el máximo permitido.": "Số dư sẽ vượt quá giới hạn.",
+  "No se pudo guardar el saldo.": "Không thể lưu số dư.",
+
   // ---------------- tipos y regiones ----------------
   'Acero': 'Thép', 'Agua': 'Nước', 'Bicho': 'Bọ', 'Dragón': 'Rồng', 'Eléctrico': 'Điện', 'Fantasma': 'Ma',
   'Fuego': 'Lửa', 'Hada': 'Tiên', 'Hielo': 'Băng', 'Lucha': 'Võ', 'Planta': 'Cỏ', 'Psíquico': 'Siêu linh',

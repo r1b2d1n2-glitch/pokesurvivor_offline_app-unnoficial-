@@ -31,3 +31,7 @@ Conecta un mando que el sistema reconozca con el mapeo estándar y pulsa un bot�
 para activarlo. Usa el stick izquierdo o la cruceta para moverte y navegar.
 A (Xbox) o × (PlayStation) confirma, B o ○ vuelve, LB/RB o L1/R1 cambia de
 ataque durante la partida y Start u Options pausa o reanuda.
+
+## Monedas y tickets
+
+En **Ajustes → Partida → Monedas y tickets** puedes añadir monedas, tickets ×1 y tickets ×10 a tu partida local. Las cantidades quedan guardadas y están disponibles en Mejoras y Gacha.

@@ -189,6 +189,28 @@ G.DB = (() => {
     return write(K_SAVE, save);
   }
 
+  /** Añade saldo local y actualiza la partida sólo después de guardarlo. */
+  function addBalances(coins, t1, t10) {
+    const amounts = [coins, t1, t10];
+    if (amounts.some(value => !Number.isSafeInteger(value) || value < 0 || value > 999999999)
+        || !amounts.some(Boolean)) return 'invalid';
+    if (!save) return 'storage';
+
+    const next = {
+      ...save,
+      updated: Date.now(),
+      coins: save.coins + coins,
+      tickets: { ...save.tickets, t1: save.tickets.t1 + t1, t10: save.tickets.t10 + t10 }
+    };
+    if (![next.coins, next.tickets.t1, next.tickets.t10].every(Number.isSafeInteger)) return 'limit';
+    if (!write(K_SAVE, next)) return 'storage';
+
+    save.updated = next.updated;
+    save.coins = next.coins;
+    Object.assign(save.tickets, next.tickets);
+    return 'ok';
+  }
+
   /** Cambia el nombre que se ve en la partida. */
   function setName(n) {
     if (!save || !n) return;
@@ -249,7 +271,7 @@ G.DB = (() => {
   }
 
   return {
-    ready, commit, owns, grant, ownsShiny, grantShiny, upgradesOf, setName, exportData, importData, reset,
+    ready, commit, addBalances, owns, grant, ownsShiny, grantShiny, upgradesOf, setName, exportData, importData, reset,
     /** Sin nube: nunca hay sincronización (compatibilidad con la interfaz). */
     onSync() { return () => { }; },
     get save() { return save; },

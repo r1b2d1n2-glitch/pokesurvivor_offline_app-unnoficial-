@@ -129,6 +129,19 @@ G.SettingsUI = (() => {
     box.innerHTML = section('Partida', 'Todo se guarda solo en este navegador: nada sale de tu dispositivo.')
       + `<div class="set-row"><div class="grow"><b>Nombre</b><small>El nombre que aparece en tu partida.</small></div>
            <input class="field" id="set-name" maxlength="16" value="${esc(s.name || '')}" style="max-width:160px"></div>`
+      + section('Monedas y tickets', 'Añade saldo a tu partida local.')
+      + `<form id="set-balances" novalidate>
+           ${[['coins', 'Monedas'], ['t1', 'Tickets ×1'], ['t10', 'Tickets ×10']].map(([key, label]) => `
+             <div class="set-row">
+               <label class="grow" for="set-add-${key}"><b>${label}</b><small>
+                 <span>Saldo actual</span> <output id="set-total-${key}"></output>
+               </small></label>
+               <input class="field" id="set-add-${key}" name="${key}" type="number" inputmode="numeric"
+                 min="0" max="999999999" step="1" placeholder="0" style="max-width:145px">
+             </div>`).join('')}
+           <div class="row wrap"><button class="btn gold" type="submit">Añadir saldo</button></div>
+           <p class="note" id="set-balances-msg" role="status" aria-live="polite"></p>
+         </form>`
       + section('Copia de seguridad', 'Guarda tu partida en un archivo o recupérala de uno.')
       + `<div class="row wrap" style="gap:8px">
            <button class="btn gold" id="set-export">Exportar partida</button>
@@ -154,6 +167,36 @@ G.SettingsUI = (() => {
       G.Audio.sfx('confirm');
       render();
     };
+    const balances = $('set-balances');
+    if (balances) {
+      function showBalances() {
+        const { coins, tickets } = G.DB.save;
+        for (const [key, total] of Object.entries({ coins, t1: tickets.t1, t10: tickets.t10 })) {
+          $('set-total-' + key).textContent = total.toLocaleString(G.I18n.lang);
+        }
+      }
+      showBalances();
+      balances.onsubmit = event => {
+        event.preventDefault();
+        const fields = ['coins', 't1', 't10'].map(key => balances.elements.namedItem(key));
+        const values = fields.map(field => field.validity.valid && (field.value === '' || /^[0-9]+$/.test(field.value))
+          ? Number(field.value) : NaN);
+        const result = G.DB.addBalances(...values);
+        const messages = {
+          ok: 'Saldo añadido a tu partida.',
+          invalid: 'Introduce al menos una cantidad entera entre 1 y 999999999.',
+          limit: 'El saldo superaría el máximo permitido.',
+          storage: 'No se pudo guardar el saldo.'
+        };
+        $('set-balances-msg').textContent = G.I18n.t(messages[result]);
+        if (result !== 'ok') return;
+        balances.reset();
+        showBalances();
+        G.UI.refreshCoins();
+        if (G.UI.isOpen('scr-gacha')) G.GachaUI.refresh();
+        if (G.UI.isOpen('scr-upgrades')) G.MenuUI.refreshUpgrades();
+      };
+    }
     const exp = $('set-export');
     if (exp) exp.onclick = () => {
       const blob = new Blob([G.DB.exportData()], { type: 'application/json' });

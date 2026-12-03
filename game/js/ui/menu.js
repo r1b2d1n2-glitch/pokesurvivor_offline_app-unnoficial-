@@ -326,5 +326,5 @@ G.MenuUI = (() => {
     return el;
   }
 
-  return { init, open, GEN_NAMES };
+  return { init, open, refreshUpgrades: renderUpgrades, GEN_NAMES };
 })();

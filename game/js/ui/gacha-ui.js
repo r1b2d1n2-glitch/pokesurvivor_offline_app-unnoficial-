@@ -122,5 +122,5 @@ G.GachaUI = (() => {
     refresh();
   }
 
-  return { init, open, get open_() { return !$('pull-fx').classList.contains('hidden'); } };
+  return { init, open, refresh, get open_() { return !$('pull-fx').classList.contains('hidden'); } };
 })();

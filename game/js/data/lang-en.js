@@ -4,6 +4,18 @@
  * son los oficiales en inglés.
  */
 G.I18n.add({
+  "Monedas y tickets": "Coins and tickets",
+  "Añade saldo a tu partida local.": "Add funds to your local save.",
+  "Monedas": "Coins",
+  "Tickets ×1": "Tickets ×1",
+  "Tickets ×10": "Tickets ×10",
+  "Saldo actual": "Current balance",
+  "Añadir saldo": "Add funds",
+  "Saldo añadido a tu partida.": "Funds added to your save.",
+  "Introduce al menos una cantidad entera entre 1 y 999999999.": "Enter at least one whole amount between 1 and 999999999.",
+  "El saldo superaría el máximo permitido.": "The balance would exceed the allowed maximum.",
+  "No se pudo guardar el saldo.": "Could not save the balance.",
+
   // ---------------- tipos y regiones ----------------
   'Acero': 'Steel', 'Agua': 'Water', 'Bicho': 'Bug', 'Dragón': 'Dragon', 'Eléctrico': 'Electric', 'Fantasma': 'Ghost',
   'Fuego': 'Fire', 'Hada': 'Fairy', 'Hielo': 'Ice', 'Lucha': 'Fighting', 'Planta': 'Grass', 'Psíquico': 'Psychic',

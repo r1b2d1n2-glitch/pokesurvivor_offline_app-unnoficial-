@@ -5,7 +5,7 @@
  *   (se van guardando según se usan: no se descarga todo de golpe).
  * - Nada sale de este dispositivo: el juego es offline (no hay servidores).
  */
-const CODE = 'ps-code-v2', ART = 'ps-art-v1';
+const CODE = 'ps-code-v3', ART = 'ps-art-v1';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CODE).then(c => c.addAll(['./', './index.html', './css/style.css', './manifest.webmanifest'])).catch(() => {}));
