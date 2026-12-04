@@ -1,4 +1,4 @@
-# [PokéSurvivor Offline](https://r1b2d1n2-glitch.github.io/pokesurvivor_offline_app-unnoficial-/)
+# PokéSurvivor Offline
 
 Edición de escritorio basada en la copia offline de [botgm/PokeSurvivor](https://github.com/botgm/PokeSurvivor), derivada de PokéSurvivor de JPTER78. El código y los recursos de la edición web están en [game](game).
 
@@ -27,10 +27,14 @@ Consulta la [licencia del juego](game/LICENSE), la [licencia PolyForm Noncommerc
 
 ## Mando
 
-Conecta un mando que el sistema reconozca con el mapeo estándar y pulsa un botón
-para activarlo. Usa el stick izquierdo o la cruceta para moverte y navegar.
-A (Xbox) o × (PlayStation) confirma, B o ○ vuelve, LB/RB o L1/R1 cambia de
-ataque durante la partida y Start u Options pausa o reanuda.
+Conecta el mando, pulsa un botón y abre **Ajustes → Controles → Mando** para
+comprobar la detección. Si aparece **Configurar botones**, puedes asignar confirmar,
+volver, ataque anterior, ataque siguiente y pausa. Usa el stick izquierdo o la
+cruceta para moverte y navegar cuando el dispositivo los exponga.
+
+Con el mapeo estándar, A (Xbox) o × (PlayStation) confirma, B o ○ vuelve,
+LB/RB o L1/R1 cambia de ataque y Start u Options pausa o reanuda.
+En Flatpak, el acceso a los mandos requiere Flatpak 1.15.6 o posterior.
 
 ## Monedas y tickets
 

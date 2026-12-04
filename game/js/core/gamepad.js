@@ -1,7 +1,5 @@
-/* Standard controller support for the offline edition. */
+/* Controller support for the offline edition. */
 (() => {
-  if (typeof navigator.getGamepads !== 'function') return;
-
   const directions = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
   const physicalKeys = new Set();
   const movement = new Set();
@@ -14,7 +12,66 @@
   let previousDirection = -1;
   let nextMenuRepeat = 0;
   let selected = null;
+  const defaultButtons = [0, 1, 4, 5, 9];
+  const actionIndices = [0, 1, 4, 5, 9];
+  const actionLabels = ['Confirmar', 'Volver', 'Ataque anterior', 'Ataque siguiente', 'Pausa'];
   let controllerIndex = null;
+  let nativeController = null;
+  let currentPad = null;
+  let bindings = defaultButtons;
+  let activeDevice = '';
+  let calibration = null;
+  let rawButtons = [];
+
+  function bindingKey(pad) { return 'ps.gamepad.' + pad.id; }
+
+  function loadBindings(pad) {
+    try {
+      const values = JSON.parse(localStorage.getItem(bindingKey(pad)));
+      if (Array.isArray(values) && values.length === actionIndices.length &&
+          values.every(index => Number.isInteger(index) && index >= 0 && index < pad.buttons.length)) return values;
+    } catch {}
+    return defaultButtons;
+  }
+
+  function updateControls() {
+    const panel = document.getElementById('set-body');
+    if (!panel || !document.querySelector('#scr-settings:not(.hidden) [data-t=ctl].on')) {
+      calibration = null;
+      return;
+    }
+    let status = panel.querySelector('#gamepad-status');
+    if (!status) {
+      const section = document.createElement('section');
+      section.innerHTML = '<h3 class="set-h">Mando</h3><p class="sub" id="gamepad-status" role="status"></p>' +
+        '<button type="button" class="btn small" id="gamepad-calibrate" hidden>Configurar botones</button>';
+      panel.append(section);
+      status = section.querySelector('#gamepad-status');
+      section.querySelector('button').onclick = () => {
+        if (calibration) calibration = null;
+        else if (currentPad?.mapping !== 'standard') calibration = [];
+        updateControls();
+      };
+    }
+    const button = panel.querySelector('#gamepad-calibrate');
+    const text = calibration ? 'Pulsa el botón para: ' + actionLabels[calibration.length]
+      : currentPad ? 'Detectado: ' + (currentPad.id || 'mando')
+        + (currentPad.mapping === 'standard' ? '' : ' · Puedes configurar los botones.')
+      : 'Pulsa un botón del mando para comprobar la conexión.';
+    if (status.textContent !== text) status.textContent = text;
+    button.classList.toggle('hidden', !currentPad || currentPad.mapping === 'standard');
+    button.hidden = !currentPad || currentPad.mapping === 'standard';
+    const buttonLabel = calibration ? 'Cancelar configuración' : 'Configurar botones';
+    if (!button.hidden && button.textContent !== buttonLabel) button.textContent = buttonLabel;
+  }
+
+  window.addEventListener('pokesurvivor-native-gamepad', ({detail}) => {
+    nativeController = detail ? {
+      index: -1, id: 'Mando Android', mapping: 'standard', connected: true,
+      axes: [detail.x, detail.y],
+      buttons: Array.from({length: 16}, (_, index) => ({pressed: Boolean(detail.mask & (1 << index))}))
+    } : null;
+  });
 
   function key(type, code, value = code) {
     window.dispatchEvent(new KeyboardEvent(type, {code, key: value, bubbles: true, cancelable: true}));
@@ -93,32 +150,61 @@
     previousButtons = [];
     previousDirection = -1;
     controllerIndex = null;
+    calibration = null;
+    currentPad = null;
+    rawButtons = [];
     highlight(null);
   }
 
   window.addEventListener('keydown', trackKeyboard);
   window.addEventListener('keyup', trackKeyboard);
-  window.addEventListener('blur', () => { physicalKeys.clear(); reset(); });
+  window.addEventListener('blur', () => { physicalKeys.clear(); nativeController = null; reset(); });
   window.addEventListener('pointerdown', () => highlight(null));
 
   function poll(now) {
     requestAnimationFrame(poll);
     if (document.hidden || !document.hasFocus()) return;
-    let pad;
-    try {
-      pad = Array.from(navigator.getGamepads()).find(p => p?.connected && p.mapping === 'standard');
-    } catch {
-      reset();
-      return;
-    }
+    let pads = [];
+    try { pads = Array.from(navigator.getGamepads?.() || []); } catch {}
+    const connected = pads.filter(p => p?.connected && p.axes.length >= 2 && p.buttons.length > 0);
+    const used = connected.find(p => p.buttons.some(b => b.pressed));
+    const pad = nativeController || used || connected.find(p => p.index === controllerIndex)
+      || connected.find(p => p.mapping === 'standard') || connected[0];
     if (!pad) {
       if (controllerIndex !== null) reset();
+      updateControls();
       return;
     }
-    if (controllerIndex !== pad.index) reset();
+    if (controllerIndex !== pad.index || activeDevice !== pad.id) {
+      reset();
+      bindings = loadBindings(pad);
+      activeDevice = pad.id;
+    }
     controllerIndex = pad.index;
+    currentPad = pad;
+    updateControls();
 
-    const buttons = Array.from(pad.buttons, button => button.pressed);
+    const pressed = Array.from(pad.buttons, button => Boolean(button.pressed || button.value >= 0.6));
+    if (calibration) {
+      const index = pressed.findIndex((down, i) => down && !rawButtons[i]);
+      if (index >= 0 && !calibration.includes(index)) {
+        calibration.push(index);
+        if (calibration.length === actionIndices.length) {
+          bindings = calibration;
+          try { localStorage.setItem(bindingKey(pad), JSON.stringify(bindings)); } catch {}
+          calibration = null;
+        }
+      }
+      rawButtons = pressed;
+      previousButtons = Object.fromEntries(actionIndices.map((action, i) => [action, pressed[bindings[i]]]));
+      setMovement([]);
+      return;
+    }
+    rawButtons = pressed;
+    const buttons = pressed.slice();
+    if (pad.mapping !== 'standard') {
+      actionIndices.forEach((action, index) => { buttons[action] = pressed[bindings[index]]; });
+    }
     const justPressed = index => buttons[index] && !previousButtons[index];
     const [x = 0, y = 0] = pad.axes;
     const move = [buttons[12] || y < -0.32, buttons[13] || y > 0.32, buttons[14] || x < -0.32, buttons[15] || x > 0.32];
