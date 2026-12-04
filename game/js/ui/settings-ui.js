@@ -142,6 +142,15 @@ G.SettingsUI = (() => {
            <div class="row wrap"><button class="btn gold" type="submit">Añadir saldo</button></div>
            <p class="note" id="set-balances-msg" role="status" aria-live="polite"></p>
          </form>`
+      + section('Canjear códigos')
+      + `<form id="set-redeem">
+           <div class="row wrap">
+             <label for="set-code">Código</label>
+             <input class="field" id="set-code" name="code" maxlength="24" autocomplete="off" spellcheck="false" required>
+             <button class="btn gold" type="submit">Canjear</button>
+           </div>
+           <p class="note" id="set-code-msg" role="status" aria-live="polite"></p>
+         </form>`
       + section('Copia de seguridad', 'Guarda tu partida en un archivo o recupérala de uno.')
       + `<div class="row wrap" style="gap:8px">
            <button class="btn gold" id="set-export">Exportar partida</button>
@@ -197,6 +206,25 @@ G.SettingsUI = (() => {
         if (G.UI.isOpen('scr-upgrades')) G.MenuUI.refreshUpgrades();
       };
     }
+    const redeem = $('set-redeem');
+    if (redeem) redeem.onsubmit = event => {
+      event.preventDefault();
+      const result = G.DB.redeemCode($('set-code').value);
+      const messages = {
+        invalid: 'Código no válido.',
+        storage: 'No se pudo guardar la partida.',
+        unchanged: 'El código ya está aplicado a tu colección.',
+        ok: result.code === 'LEFA' ? 'Pokémon desbloqueados: ' : 'Pokémon mejorados al máximo: '
+      };
+      $('set-code-msg').textContent = G.I18n.t(messages[result.status]) + (result.count || '');
+      if (result.status !== 'ok') return;
+      redeem.reset();
+      const shinies = Object.keys(G.DB.save.shiny || {}).length;
+      $('menu-dex-count').textContent = `${Object.keys(G.DB.save.owned).length} / ${G.DEX.length}`
+        + (shinies ? ` · ${shinies} shiny` : '');
+      if (G.UI.isOpen('scr-gacha')) G.GachaUI.refresh();
+      if (G.UI.isOpen('scr-upgrades')) G.MenuUI.refreshUpgrades();
+    };
     const exp = $('set-export');
     if (exp) exp.onclick = () => {
       const blob = new Blob([G.DB.exportData()], { type: 'application/json' });

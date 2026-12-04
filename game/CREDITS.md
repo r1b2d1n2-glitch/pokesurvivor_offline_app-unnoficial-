@@ -140,3 +140,14 @@ licencia en `assets/fonts/OFL.txt`). El juego usa una versión modificada,
 
 Pokémon es propiedad de Nintendo, Creatures Inc. y GAME FREAK.
 Este es un proyecto de fan sin ánimo de lucro.
+
+
+## Animaciones incorporadas a la edición offline
+
+De [SpriteCollab](https://github.com/PMDCollab/SpriteCollab) (CC BY-NC 4.0).
+
+- Rolycoly (#837): <@!544245909639397378>.
+- Cufant (#878): <@!356635814668664832>.
+- Bombirdier (#962): <@!702275233125630042>.
+
+Las hojas de Wo-Chien, Chien-Pao, Ting-Lu, Miraidon, Okidogi, Gouging Fire, Raging Bolt, Iron Boulder, Iron Crown y Pecharunt proceden de [Pokémon Edición Reloaded](https://pokemon-reloaded.blogspot.com/), de F3R y sus colaboradores, entre ellos Jhony_Ryu. Las hojas se publicaron con el [port de PokéSurvivor para 3DS](https://github.com/juanluismm521/pokesurvivor3ds/blob/main/CREDITS.md).

@@ -211,6 +211,40 @@ G.DB = (() => {
     return 'ok';
   }
 
+  /** Canje local. Los códigos se pueden repetir después de conseguir más Pokémon. */
+  function redeemCode(code) {
+    code = code.trim().toUpperCase();
+    if (code !== 'LEFA' && code !== 'ABORTO') return { status: 'invalid' };
+    if (!save) return { status: 'storage' };
+
+    const next = { ...save, updated: Date.now() };
+    let count = 0;
+    if (code === 'LEFA') {
+      next.owned = { ...save.owned };
+      for (const { dex } of G.DEX) {
+        if (next.owned[dex]) continue;
+        next.owned[dex] = { at: next.updated, from: 'code' };
+        count++;
+      }
+    } else {
+      const maxima = Object.fromEntries(G.Upgrades.LIST.map(({ id, max }) => [id, max]));
+      next.pupg = { ...save.pupg };
+      for (const dex of Object.keys(save.owned)) {
+        if (!G.DEX_BY[dex]) continue;
+        const levels = next.pupg[dex] || {};
+        if (Object.entries(maxima).every(([id, max]) => levels[id] === max)) continue;
+        next.pupg[dex] = { ...levels, ...maxima };
+        count++;
+      }
+    }
+    if (!count) return { status: 'unchanged' };
+    if (!write(K_SAVE, next)) return { status: 'storage' };
+    if (code === 'LEFA') Object.assign(save.owned, next.owned);
+    else Object.assign(save.pupg, next.pupg);
+    save.updated = next.updated;
+    return { status: 'ok', count, code };
+  }
+
   /** Cambia el nombre que se ve en la partida. */
   function setName(n) {
     if (!save || !n) return;
@@ -271,7 +305,7 @@ G.DB = (() => {
   }
 
   return {
-    ready, commit, addBalances, owns, grant, ownsShiny, grantShiny, upgradesOf, setName, exportData, importData, reset,
+    ready, commit, addBalances, redeemCode, owns, grant, ownsShiny, grantShiny, upgradesOf, setName, exportData, importData, reset,
     /** Sin nube: nunca hay sincronización (compatibilidad con la interfaz). */
     onSync() { return () => { }; },
     get save() { return save; },
