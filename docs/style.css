@@ -79,3 +79,7 @@ footer { border-top: 1px solid var(--line); background: #0d150f; }
 @media (max-width: 860px) { .hero { grid-template-columns: 1fr; gap: 1.8rem; } .preview { max-width: 38rem; } }
 @media (max-width: 470px) { :root { scroll-padding-top: 7rem; } .frame { width: calc(100% - 2rem); } .platforms { grid-template-columns: 1fr; } .bar { gap: .3rem .85rem; } .wordmark img { width: 28px; height: 28px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; } .card:is(:hover, :focus-within), .button:active { transform: none; } }
+@media (min-width: 1001px) {
+  .platforms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card:last-child { grid-column: span 2; }
+}

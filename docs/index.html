@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PokéSurvivor Offline · Descargas de la edición no oficial</title>
-  <meta name="description" content="Descarga PokéSurvivor Offline, una edición no oficial para jugar sin conexión en Windows, Linux y Android. Incluye enlaces al port comunitario de Nintendo 3DS.">
+  <meta name="description" content="Descarga PokéSurvivor Offline, una edición no oficial para jugar sin conexión en Windows, Linux, macOS y Android. Incluye enlaces al port comunitario de Nintendo 3DS.">
   <link rel="canonical" href="https://r1b2d1n2-glitch.github.io/pokesurvivor_offline_app-unnoficial-/">
   <link rel="icon" href="icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
@@ -32,7 +32,7 @@
         <p class="lead">Elige un compañero, sobrevive a las oleadas y guarda tu progreso en tu dispositivo.</p>
         <div class="hero-actions">
           <a class="button primary" href="#descargas">Elegir plataforma</a>
-          <a href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/tag/desktop-1.2.0">Ver versión 1.2.0</a>
+          <a href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/tag/desktop-1.3.0">Ver versión 1.3.0</a>
         </div>
       </div>
       <figure class="preview">
@@ -42,28 +42,37 @@
     </section>
     <section class="downloads" id="descargas" aria-labelledby="downloads-title">
       <div class="frame">
-        <div class="section-title"><h2 id="downloads-title">Descargas</h2><p>Elige tu plataforma y formato.</p></div>
+        <div class="section-title"><h2 id="downloads-title">Descargas</h2><p>La versión 1.3.0 incorpora 13 Pokémon animados y el canje de códigos.</p></div>
         <div class="platforms">
           <article class="card">
             <p class="format">EXE · x64</p>
             <h3>Windows</h3>
             <p>Ejecutable portátil para abrir con doble clic. Se distribuye sin firma.</p>
-            <div class="buttons"><a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.2.0/PokeSurvivor-Offline-1.2.0-Windows-x64.exe">Descargar EXE</a></div>
+            <div class="buttons"><a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.3.0/PokeSurvivor-Offline-1.3.0-Windows-x64.exe">Descargar EXE</a></div>
           </article>
           <article class="card">
             <p class="format">APPIMAGE / FLATPAK · x64</p>
             <h3>Linux</h3>
             <p>Usa el AppImage como ejecutable portátil o integra el juego en tu escritorio con Flatpak.</p>
             <div class="buttons">
-              <a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.2.0/PokeSurvivor-Offline-1.2.0-Linux-x64.AppImage">AppImage</a>
-              <a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.2.0/PokeSurvivor-Offline-1.2.0-Linux-x64.flatpak">Flatpak</a>
+              <a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.3.0/PokeSurvivor-Offline-1.3.0-Linux-x64.AppImage">AppImage</a>
+              <a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.3.0/PokeSurvivor-Offline-1.3.0-Linux-x64.flatpak">Flatpak</a>
             </div>
           </article>
           <article class="card">
             <p class="format">APK · ANDROID 7+</p>
             <h3>Android</h3>
             <p>Juega en horizontal con el joystick táctil o un mando compatible.</p>
-            <div class="buttons"><a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.2.0/PokeSurvivor-Offline-1.2.0-Android.apk">Descargar APK</a></div>
+            <div class="buttons"><a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.3.0/PokeSurvivor-Offline-1.3.0-Android.apk">Descargar APK</a></div>
+          </article>
+          <article class="card">
+            <p class="format">APP EN ZIP · MACOS 13+</p>
+            <h3>macOS</h3>
+            <p>Descomprime el ZIP y abre la aplicación. Firma ad hoc, sin notarización de Apple.</p>
+            <div class="buttons">
+              <a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.3.0/PokeSurvivor-Offline-1.3.0-macOS-arm64.zip">Apple Silicon</a>
+              <a class="button" href="https://github.com/r1b2d1n2-glitch/pokesurvivor_offline_app-unnoficial-/releases/download/desktop-1.3.0/PokeSurvivor-Offline-1.3.0-macOS-x64.zip">Intel</a>
+            </div>
           </article>
           <article class="card">
             <p class="format">CIA / 3DSX</p>
@@ -84,7 +93,7 @@
         <details>
           <summary>Instalar en Linux</summary>
           <div class="answer"><p>Para el AppImage, activa el permiso de ejecución y ábrelo. Si tu sistema carece de FUSE, puedes lanzarlo con <code>--appimage-extract-and-run</code>.</p>
-          <p>Instala el Flatpak desde la carpeta donde lo descargaste:</p><pre><code>flatpak install --user ./PokeSurvivor-Offline-1.2.0-Linux-x64.flatpak</code></pre>
+          <p>Instala el Flatpak desde la carpeta donde lo descargaste:</p><pre><code>flatpak install --user ./PokeSurvivor-Offline-1.3.0-Linux-x64.flatpak</code></pre>
           <p>El paquete usa Freedesktop Platform 25.08. Para jugar con mando necesitas Flatpak 1.15.6 o posterior.</p></div>
         </details>
         <details>
@@ -92,8 +101,8 @@
           <div class="answer"><p>Desde FBI, elige <strong>Remote Install → Scan QR Code</strong> y escanea el QR. También puedes copiar el CIA a la tarjeta SD e instalarlo desde FBI.</p><p>Para usar el 3DSX, cópialo a la carpeta <code>3ds</code> de la tarjeta y ábrelo con Homebrew Launcher.</p></div>
         </details>
         <details>
-          <summary>Guardar, importar y añadir saldo</summary>
-          <div class="answer"><p>En Windows, Linux y Android, ve a <strong>Ajustes → Partida</strong> para exportar una copia de tu partida o importar una anterior. En <strong>Monedas y tickets</strong> puedes sumar monedas, tickets ×1 y tickets ×10 a tu partida local.</p></div>
+          <summary>Guardar, importar y canjear códigos</summary>
+          <div class="answer"><p>En Windows, Linux, macOS y Android, ve a <strong>Ajustes → Partida</strong> para exportar una copia de tu partida o importar una anterior. En <strong>Monedas y tickets</strong> puedes sumar monedas y tickets.</p><p>En <strong>Canjear códigos</strong>, <code>LEFA</code> desbloquea las 979 especies normales y <code>ABORTO</code> lleva al máximo las mejoras de las que ya tengas desbloqueadas.</p></div>
         </details>
       </div>
     </section>
